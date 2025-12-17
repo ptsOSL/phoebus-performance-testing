@@ -1,0 +1,1201 @@
+
+record(calcout, "TEST:REC0")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC0.A")
+}
+record(calcout, "TEST:REC1")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC1.A")
+}
+record(calcout, "TEST:REC2")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC2.A")
+}
+record(calcout, "TEST:REC3")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC3.A")
+}
+record(calcout, "TEST:REC4")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC4.A")
+}
+record(calcout, "TEST:REC5")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC5.A")
+}
+record(calcout, "TEST:REC6")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC6.A")
+}
+record(calcout, "TEST:REC7")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC7.A")
+}
+record(calcout, "TEST:REC8")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC8.A")
+}
+record(calcout, "TEST:REC9")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC9.A")
+}
+record(calcout, "TEST:REC10")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC10.A")
+}
+record(calcout, "TEST:REC11")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC11.A")
+}
+record(calcout, "TEST:REC12")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC12.A")
+}
+record(calcout, "TEST:REC13")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC13.A")
+}
+record(calcout, "TEST:REC14")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC14.A")
+}
+record(calcout, "TEST:REC15")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC15.A")
+}
+record(calcout, "TEST:REC16")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC16.A")
+}
+record(calcout, "TEST:REC17")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC17.A")
+}
+record(calcout, "TEST:REC18")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC18.A")
+}
+record(calcout, "TEST:REC19")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC19.A")
+}
+record(calcout, "TEST:REC20")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC20.A")
+}
+record(calcout, "TEST:REC21")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC21.A")
+}
+record(calcout, "TEST:REC22")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC22.A")
+}
+record(calcout, "TEST:REC23")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC23.A")
+}
+record(calcout, "TEST:REC24")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC24.A")
+}
+record(calcout, "TEST:REC25")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC25.A")
+}
+record(calcout, "TEST:REC26")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC26.A")
+}
+record(calcout, "TEST:REC27")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC27.A")
+}
+record(calcout, "TEST:REC28")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC28.A")
+}
+record(calcout, "TEST:REC29")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC29.A")
+}
+record(calcout, "TEST:REC30")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC30.A")
+}
+record(calcout, "TEST:REC31")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC31.A")
+}
+record(calcout, "TEST:REC32")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC32.A")
+}
+record(calcout, "TEST:REC33")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC33.A")
+}
+record(calcout, "TEST:REC34")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC34.A")
+}
+record(calcout, "TEST:REC35")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC35.A")
+}
+record(calcout, "TEST:REC36")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC36.A")
+}
+record(calcout, "TEST:REC37")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC37.A")
+}
+record(calcout, "TEST:REC38")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC38.A")
+}
+record(calcout, "TEST:REC39")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC39.A")
+}
+record(calcout, "TEST:REC40")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC40.A")
+}
+record(calcout, "TEST:REC41")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC41.A")
+}
+record(calcout, "TEST:REC42")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC42.A")
+}
+record(calcout, "TEST:REC43")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC43.A")
+}
+record(calcout, "TEST:REC44")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC44.A")
+}
+record(calcout, "TEST:REC45")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC45.A")
+}
+record(calcout, "TEST:REC46")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC46.A")
+}
+record(calcout, "TEST:REC47")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC47.A")
+}
+record(calcout, "TEST:REC48")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC48.A")
+}
+record(calcout, "TEST:REC49")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC49.A")
+}
+record(calcout, "TEST:REC50")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC50.A")
+}
+record(calcout, "TEST:REC51")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC51.A")
+}
+record(calcout, "TEST:REC52")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC52.A")
+}
+record(calcout, "TEST:REC53")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC53.A")
+}
+record(calcout, "TEST:REC54")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC54.A")
+}
+record(calcout, "TEST:REC55")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC55.A")
+}
+record(calcout, "TEST:REC56")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC56.A")
+}
+record(calcout, "TEST:REC57")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC57.A")
+}
+record(calcout, "TEST:REC58")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC58.A")
+}
+record(calcout, "TEST:REC59")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC59.A")
+}
+record(calcout, "TEST:REC60")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC60.A")
+}
+record(calcout, "TEST:REC61")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC61.A")
+}
+record(calcout, "TEST:REC62")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC62.A")
+}
+record(calcout, "TEST:REC63")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC63.A")
+}
+record(calcout, "TEST:REC64")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC64.A")
+}
+record(calcout, "TEST:REC65")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC65.A")
+}
+record(calcout, "TEST:REC66")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC66.A")
+}
+record(calcout, "TEST:REC67")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC67.A")
+}
+record(calcout, "TEST:REC68")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC68.A")
+}
+record(calcout, "TEST:REC69")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC69.A")
+}
+record(calcout, "TEST:REC70")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC70.A")
+}
+record(calcout, "TEST:REC71")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC71.A")
+}
+record(calcout, "TEST:REC72")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC72.A")
+}
+record(calcout, "TEST:REC73")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC73.A")
+}
+record(calcout, "TEST:REC74")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC74.A")
+}
+record(calcout, "TEST:REC75")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC75.A")
+}
+record(calcout, "TEST:REC76")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC76.A")
+}
+record(calcout, "TEST:REC77")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC77.A")
+}
+record(calcout, "TEST:REC78")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC78.A")
+}
+record(calcout, "TEST:REC79")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC79.A")
+}
+record(calcout, "TEST:REC80")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC80.A")
+}
+record(calcout, "TEST:REC81")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC81.A")
+}
+record(calcout, "TEST:REC82")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC82.A")
+}
+record(calcout, "TEST:REC83")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC83.A")
+}
+record(calcout, "TEST:REC84")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC84.A")
+}
+record(calcout, "TEST:REC85")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC85.A")
+}
+record(calcout, "TEST:REC86")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC86.A")
+}
+record(calcout, "TEST:REC87")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC87.A")
+}
+record(calcout, "TEST:REC88")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC88.A")
+}
+record(calcout, "TEST:REC89")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC89.A")
+}
+record(calcout, "TEST:REC90")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC90.A")
+}
+record(calcout, "TEST:REC91")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC91.A")
+}
+record(calcout, "TEST:REC92")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC92.A")
+}
+record(calcout, "TEST:REC93")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC93.A")
+}
+record(calcout, "TEST:REC94")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC94.A")
+}
+record(calcout, "TEST:REC95")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC95.A")
+}
+record(calcout, "TEST:REC96")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC96.A")
+}
+record(calcout, "TEST:REC97")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC97.A")
+}
+record(calcout, "TEST:REC98")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC98.A")
+}
+record(calcout, "TEST:REC99")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC99.A")
+}
+record(calcout, "TEST:REC100")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC100.A")
+}
+record(calcout, "TEST:REC101")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC101.A")
+}
+record(calcout, "TEST:REC102")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC102.A")
+}
+record(calcout, "TEST:REC103")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC103.A")
+}
+record(calcout, "TEST:REC104")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC104.A")
+}
+record(calcout, "TEST:REC105")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC105.A")
+}
+record(calcout, "TEST:REC106")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC106.A")
+}
+record(calcout, "TEST:REC107")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC107.A")
+}
+record(calcout, "TEST:REC108")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC108.A")
+}
+record(calcout, "TEST:REC109")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC109.A")
+}
+record(calcout, "TEST:REC110")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC110.A")
+}
+record(calcout, "TEST:REC111")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC111.A")
+}
+record(calcout, "TEST:REC112")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC112.A")
+}
+record(calcout, "TEST:REC113")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC113.A")
+}
+record(calcout, "TEST:REC114")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC114.A")
+}
+record(calcout, "TEST:REC115")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC115.A")
+}
+record(calcout, "TEST:REC116")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC116.A")
+}
+record(calcout, "TEST:REC117")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC117.A")
+}
+record(calcout, "TEST:REC118")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC118.A")
+}
+record(calcout, "TEST:REC119")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC119.A")
+}
+record(calcout, "TEST:REC120")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC120.A")
+}
+record(calcout, "TEST:REC121")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC121.A")
+}
+record(calcout, "TEST:REC122")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC122.A")
+}
+record(calcout, "TEST:REC123")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC123.A")
+}
+record(calcout, "TEST:REC124")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC124.A")
+}
+record(calcout, "TEST:REC125")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC125.A")
+}
+record(calcout, "TEST:REC126")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC126.A")
+}
+record(calcout, "TEST:REC127")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC127.A")
+}
+record(calcout, "TEST:REC128")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC128.A")
+}
+record(calcout, "TEST:REC129")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC129.A")
+}
+record(calcout, "TEST:REC130")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC130.A")
+}
+record(calcout, "TEST:REC131")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC131.A")
+}
+record(calcout, "TEST:REC132")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC132.A")
+}
+record(calcout, "TEST:REC133")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC133.A")
+}
+record(calcout, "TEST:REC134")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC134.A")
+}
+record(calcout, "TEST:REC135")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC135.A")
+}
+record(calcout, "TEST:REC136")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC136.A")
+}
+record(calcout, "TEST:REC137")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC137.A")
+}
+record(calcout, "TEST:REC138")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC138.A")
+}
+record(calcout, "TEST:REC139")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC139.A")
+}
+record(calcout, "TEST:REC140")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC140.A")
+}
+record(calcout, "TEST:REC141")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC141.A")
+}
+record(calcout, "TEST:REC142")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC142.A")
+}
+record(calcout, "TEST:REC143")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC143.A")
+}
+record(calcout, "TEST:REC144")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC144.A")
+}
+record(calcout, "TEST:REC145")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC145.A")
+}
+record(calcout, "TEST:REC146")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC146.A")
+}
+record(calcout, "TEST:REC147")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC147.A")
+}
+record(calcout, "TEST:REC148")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC148.A")
+}
+record(calcout, "TEST:REC149")
+{
+    field(DESC, "Performance test record")
+    field(SCAN, ".1 second")
+    field(A, "0")
+    field(CALC, "A == (0+9) ? 0 : A+1")
+    field(OUT, "TEST:REC149.A")
+}
