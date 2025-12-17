@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# Parameters
+N_PV_10Hz=150
+N_PV_5Hz=0
+N_PV_1Hz=0
+SHOW_PLOT=false
+
 Help()
 {
     echo " ************************************************************************ "
@@ -9,19 +15,15 @@ Help()
     echo "       ./create_db.sh <options...>"
     echo "     options:"
     echo "      -h | --help:      display this help message"
-    echo "      -n | --npvs:      [optional] number of PVs to create. If not "
-    echo "                         provided then default is 1000."
-    echo "      -r | --rate:      [optional] PV update rate. If not "
-    echo "                         provided then default is 0.1 Hz."
-    echo "                         Options: "
-    echo "                                 '.1 second', '.2 second','1 second'  "
+    echo "      -n | --nrepeats: [optional] number of repeats. If not "
+    echo "                         provided then default is 1."
     echo "     E.g."
-    echo "      ./create_db.sh -n 1000 -r '.1 second'"
+    echo "      ./create_db.sh"
+    echo "      ./create_db.sh -n 2"
     echo " ************************************************************************ "
 }
 
-# Parse command line options
-VALID_ARGS=$(getopt -o hn:r: --long help,npvs:,rate:, -- "$@")
+VALID_ARGS=$(getopt -o hn: --long help,nrepeats:, -- "$@")
 if [[ $? -ne 0 ]]; then
     exit 1;
 fi
@@ -33,16 +35,8 @@ while [ : ]; do
             Help
             exit 1
             ;;
-        -n | --npvs)
-            N_PVS="$2"
-            if ! [[ $N_PVS =~ ^[0-9]+$ ]]; then
-                echo "Number of PVs must be an integer"
-                exit
-            fi
-            shift 2
-            ;;
-        -r | --rate)
-            RATE="$2"
+        -n | --nrepeats)
+            N_REPEATS="$2"
             shift 2
             ;;
         --) shift; 
@@ -51,31 +45,57 @@ while [ : ]; do
     esac
 done
 
-if [ -z $N_PVS ]; then
-    N_PVS=1000
-    echo "Number of PVs not provided, defaulting to $N_PVS"
-fi
-if [[ -z $RATE ]]; then
-    RATE=".1 second"
-    echo "Rate no provided, defaulting to $RATE"
+if [ -z $N_REPEATS ]; then
+    N_REPEATS=1
 fi
 
+N_PVS=$(($N_PV_10Hz+$N_PV_5Hz+$N_PV_1Hz))
+
 # Setup: create db file for EPICS 
-echo "-> Creating EPICS db with $N_PVS PVs"
-#Create file
-echo "" >performanceTestDb.db
+echo "-> Creating EPICS db with $N_PVS PVs:"
+echo "    $N_PV_10Hz @ 10Hz,"
+echo "    $N_PV_5Hz @ 5Hz,"
+echo "    $N_PV_1Hz @ 1Hz"
+
+
+# Empty file
+echo "" >performanceTestDbCustom.db
+
 
 for ((i=0;i<$N_PVS;i++))
 do
     record_name="TEST:REC$i"
+    RATE=".1 second"
+    MAX=9
+    OFFSET=0
+    
+    if [[ $i -ge $(($N_PV_10Hz+$N_PV_5Hz)) ]]; then 
+        RATE="1 second"
+        OFFSET=100
+    elif [[ $i -ge $(($N_PV_10Hz)) ]]; then
+        RATE=".5 second"
+        OFFSET=10
+    fi
     cat <<EOF
 record(calcout, "$record_name")
 {
     field(DESC, "Performance test record")
     field(SCAN, "$RATE")
-    field(A, "0")
-    field(CALC, "A == 0 ? 1 : 0")
+    field(A, "$OFFSET")
+    field(CALC, "A == ($OFFSET+$MAX) ? $OFFSET : A+1")
     field(OUT, "$record_name.A")
 }
 EOF
-done >>performanceTestDb.db
+    done >>performanceTestDbCustom.db
+
+
+if $if $SHOW_PLOT; then
+    echo '
+record(waveform, "TEST:ARR'$repeat'")
+{
+    field(DESC, "Performance test record")
+    field(NELM,"3000")
+    field(FTVL, "SHORT")
+}' >>performanceTestDbCustom.db
+fi
+
