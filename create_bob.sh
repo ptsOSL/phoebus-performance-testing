@@ -1,5 +1,10 @@
 #!/bin/bash
 
+N_PV_10Hz=150
+N_PV_5Hz=0
+N_PV_1Hz=0
+SHOW_PLOT=false
+
 Help()
 {
     echo " ************************************************************************ "
@@ -9,17 +14,15 @@ Help()
     echo "       ./create_bob.sh <options...>"
     echo "     options:"
     echo "      -h | --help:      display this help message"
-    echo "      -n | --npvs:      [optional] number of PVs to display. If not "
-    echo "                         provided then default is 100."
-    echo "      -s | --screens:   [optional] number of screens with unique PVs If not "
-    echo "                         provided then default is 1."
+    echo "      -n | --screen:    [optional] number of screens. Default is 1"
     echo "     E.g."
-    echo "      ./create_bob.sh -n 100"
+    echo "      ./create_bob.sh"
+    echo "      ./create_bob.sh -n 2"
     echo " ************************************************************************ "
 }
 
 # Parse command line options
-VALID_ARGS=$(getopt -o hn:s: --long help,npvs:,screens:, -- "$@")
+VALID_ARGS=$(getopt -o hs:n: --long help,start:nscreens:, -- "$@")
 if [[ $? -ne 0 ]]; then
     exit 1;
 fi
@@ -31,16 +34,12 @@ while [ : ]; do
             Help
             exit 1
             ;;
-        -n | --npvs)
-            N_PVS="$2"
-            if ! [[ $N_PVS =~ ^[0-9]+$ ]]; then
-                echo "Number of PVs must be an integer"
+        -n | --nscreens)
+            N_SCREENS="$2"
+            if ! [[ $N_SCREENS =~ ^[0-9]+$ ]]; then
+                echo "Screen index must be an integer"
                 exit
             fi
-            shift 2
-            ;;
-        -s | --screens)
-            N_REPEATS="$2"
             shift 2
             ;;
         --) shift; 
@@ -49,31 +48,53 @@ while [ : ]; do
     esac
 done
 
-if [ -z $N_PVS ]; then
-    N_PVS=100
-    echo "Number of PVs not provided, defaulting to $N_PVS"
-fi
-if [ -z $N_REPEATS ]; then
-    N_REPEATS=1
+if [ -z $N_SCREENS ]; then
+    N_SCREENS=1
 fi
 
-mkdir -p bob
 
-N_COLS=20
-N_ROWS=$(( ($N_PVS/$N_COLS) + 1 ))
-
-for ((n=0;n<$N_REPEATS;n++))
-do
-    FILENAME="bob/performanceTestPage$n.bob"
+N_PVS=$(($N_PV_10Hz+$N_PV_5Hz+$N_PV_1Hz))
+N_COLS=30
 
 # Setup: create opi file for PVs
-    echo "-> Creating BOB file with $N_PVS PVs"
+echo "-> Creating OPI filewith $N_PVS PVs"
+
+
+for ((repeat=0;repeat<$N_SCREENS;repeat++))
+do 
+    echo "Creating repeat: $repeat"
+
+    FILENAME="performanceTestPage$repeat.bob"
+    JSON_FILE="public/performancePage$repeat.json"
+
+    # Create JSON file
+    echo '
+    {
+      "type": "flexcontainer",
+      "position": "relative",
+      "children": [
+        {
+          "type": "embeddedDisplay",
+          "position": "relative",
+          "margin": "10px",
+          "file": {
+            "path": "/'$FILENAME'",
+            "macros": {},
+            "defaultProtocol": "ca"
+          }
+        }
+      ]
+    }
+    ' >$JSON_FILE
+
+
+    FILENAME="public/"$FILENAME
 
 # Add screen boilerplate
     echo '<?xml version="1.0" encoding="UTF-8"?>
 <display version="2.0.0">
   <width>1300</width>
-  <height>1500</height>
+  <height>3000</height>
   <background_color>
     <color name="Canvas" red="200" green="200" blue="200">
     </color>
@@ -103,30 +124,41 @@ do
   </widget>' >$FILENAME
 
     HEIGHT=20 
-    WIDTH=60
-    YPOS=50
+    WIDTH=40
+    YPOS=100
     XZERO=0
-    COUNT=$(($N_PVS*$n))  
-    for ((i=0;i<$N_ROWS;i++))
+    COL_COUNT=0
+      
+    for ((i=0;i<$N_PVS;i++))
     do
         MARGIN=1
-        if (( $i % 10 == 0 )); then
-            MARGIN=10
-        fi
-        YPOS=$(( $YPOS + ($HEIGHT+$MARGIN) ))
-        XPOS=XZERO
-        for ((j=0;j<$N_COLS;j++))
-        do
-            if (( $COUNT >= $(($N_PVS*($n+1))) )); then 
-                echo $COUNT
-                break
+        if [[ $i -eq $(($N_PV_10Hz+$N_PV_5Hz)) ]]; then 
+            YPOS=$(( $YPOS + ($HEIGHT+20) ))
+            XPOS=$XZERO
+            COL_COUNT=0
+        elif [[ $i -eq $(($N_PV_10Hz)) ]]; then
+            YPOS=$(( $YPOS + ($HEIGHT+20) ))
+            XPOS=$XZERO
+            COL_COUNT=0
+        elif [[ $i -eq 0 ]]; then
+            XPOS=$XZERO
+        else 
+	        if [[ $COL_COUNT -eq $(($N_COLS)) ]]; then
+                    MARGIN=1
+                    COL_COUNT=0
+            	    YPOS=$(( $YPOS + ($HEIGHT+$MARGIN) ))
+                  XPOS=$XZERO
+                else
+                    if [[ $COL_COUNT -eq $(($N_COLS/2)) ]]; then
+                        MARGIN=20
+                    fi
+	            XPOS=$(( $XPOS + ($WIDTH+$MARGIN) ))
+                fi
             fi
-            MARGIN=1
-            if (( $j % 10 == 0 )); then
-                MARGIN=10            
-            fi
-            XPOS=$(( $XPOS + ($WIDTH+$MARGIN) ))
-            record_name="TEST:REC$COUNT"
+        COL_COUNT=$(( $COL_COUNT + 1 ))
+        echo $COL_COUNT
+        
+        record_name="TEST:REC$i"
             cat <<EOF
   <widget type="textupdate" version="2.0.0">
     <name>Text Update</name>
@@ -158,12 +190,95 @@ do
       <color name="Black" red="0" green="0" blue="0">
       </color>
     </border_color>
-  </widget>
+  </widget>  
 EOF
-            COUNT=$(( $COUNT + 1 ))
-        done
+        
     done >>$FILENAME
 
-    # Close off file
-    echo '</display>' >>$FILENAME
+    YPOS=450
+if $SHOW_PLOT; then
+    echo '
+
+    <widget type="xyplot" version="3.0.0">
+    <name>XY Graph</name>
+    <x>185</x>
+    <y>'$YPOS'</y>
+    <width>711</width>
+    <title_font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </title_font>
+    <show_toolbar>true</show_toolbar>
+    <actions>
+    </actions>
+    <x_axis>
+      <title>Primary X Axis (0)</title>
+      <autoscale>true</autoscale>
+      <log_scale>false</log_scale>
+      <minimum>0.0</minimum>
+      <maximum>200000.0</maximum>
+      <show_grid>true</show_grid>
+      <title_font>
+        <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+        </font>
+      </title_font>
+      <scale_font>
+        <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+        </font>
+      </scale_font>
+      <visible>true</visible>
+    </x_axis>
+    <y_axes>
+      <y_axis>
+        <title>Primary Y Axis (1)</title>
+        <autoscale>true</autoscale>
+        <log_scale>false</log_scale>
+        <minimum>0.0</minimum>
+        <maximum>100.0</maximum>
+        <show_grid>true</show_grid>
+        <title_font>
+          <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+          </font>
+        </title_font>
+        <scale_font>
+          <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
+          </font>
+        </scale_font>
+        <on_right>false</on_right>
+        <visible>true</visible>
+        <color>
+          <color name="Text" red="0" green="0" blue="0">
+          </color>
+        </color>
+      </y_axis>
+    </y_axes>
+    <traces>
+      <trace>
+        <name>$(traces[0].y_pv)</name>
+        <x_pv></x_pv>
+        <y_pv>TEST:ARR'$repeat'</y_pv>
+        <err_pv></err_pv>
+        <axis>0</axis>
+        <trace_type>1</trace_type>
+        <color>
+          <color red="21" green="21" blue="196">
+          </color>
+        </color>
+        <line_width>1</line_width>
+        <line_style>0</line_style>
+        <point_type>0</point_type>
+        <point_size>4</point_size>
+        <visible>true</visible>
+      </trace>
+    </traces>
+  </widget>
+</display>' >>$FILENAME
+else
+  echo '</display>' >>$FILENAME
+fi
 done
+
+
+
+
+

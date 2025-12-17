@@ -1,5 +1,10 @@
 #!/bin/bash
 
+N_PV_10Hz=150
+N_PV_5Hz=0
+N_PV_1Hz=0
+SHOW_PLOT=false
+
 Help()
 {
     echo " ************************************************************************ "
@@ -9,17 +14,15 @@ Help()
     echo "       ./create_opi.sh <options...>"
     echo "     options:"
     echo "      -h | --help:      display this help message"
-    echo "      -n | --npvs:      [optional] number of PVs to display. If not "
-    echo "                         provided then default is 100."
-    echo "      -s | --screens:   [optional] number of screens with unique PVs If not "
-    echo "                         provided then default is 1."
+    echo "      -n | --screen:    [optional] number of screens. Default is 1"
     echo "     E.g."
-    echo "      ./create_opi.sh -n 100"
+    echo "      ./create_opi.sh"
+    echo "      ./create_opi.sh -n 2"
     echo " ************************************************************************ "
 }
 
 # Parse command line options
-VALID_ARGS=$(getopt -o hn:s: --long help,npvs:,screens:, -- "$@")
+VALID_ARGS=$(getopt -o hs:n: --long help,start:nscreens:, -- "$@")
 if [[ $? -ne 0 ]]; then
     exit 1;
 fi
@@ -31,16 +34,12 @@ while [ : ]; do
             Help
             exit 1
             ;;
-        -n | --npvs)
-            N_PVS="$2"
-            if ! [[ $N_PVS =~ ^[0-9]+$ ]]; then
-                echo "Number of PVs must be an integer"
+        -n | --nscreens)
+            N_SCREENS="$2"
+            if ! [[ $N_SCREENS =~ ^[0-9]+$ ]]; then
+                echo "Screen index must be an integer"
                 exit
             fi
-            shift 2
-            ;;
-        -s | --screens)
-            N_REPEATS="$2"
             shift 2
             ;;
         --) shift; 
@@ -49,25 +48,47 @@ while [ : ]; do
     esac
 done
 
-if [ -z $N_PVS ]; then
-    N_PVS=100
-    echo "Number of PVs not provided, defaulting to $N_PVS"
-fi
-if [ -z $N_REPEATS ]; then
-    N_REPEATS=1
+if [ -z $N_SCREENS ]; then
+    N_SCREENS=1
 fi
 
-mkdir -p opi
 
-N_COLS=20
-N_ROWS=$(( ($N_PVS/$N_COLS) + 1 ))
-
-for ((n=0;n<$N_REPEATS;n++))
-do
-    FILENAME="opi/performanceTestPage$n.opi"
+N_PVS=$(($N_PV_10Hz+$N_PV_5Hz+$N_PV_1Hz))
+N_COLS=30
 
 # Setup: create opi file for PVs
-    echo "-> Creating OPI filewith $N_PVS PVs"
+echo "-> Creating OPI filewith $N_PVS PVs"
+
+
+for ((repeat=0;repeat<$N_SCREENS;repeat++))
+do 
+    echo "Creating repeat: $repeat"
+
+    FILENAME="performanceTestPage$repeat.opi"
+    JSON_FILE="public/performancePage$repeat.json"
+
+    # Create JSON file
+    echo '
+    {
+      "type": "flexcontainer",
+      "position": "relative",
+      "children": [
+        {
+          "type": "embeddedDisplay",
+          "position": "relative",
+          "margin": "10px",
+          "file": {
+            "path": "/'$FILENAME'",
+            "macros": {},
+            "defaultProtocol": "ca"
+          }
+        }
+      ]
+    }
+    ' >$JSON_FILE
+
+
+    FILENAME="public/"$FILENAME
 
 # Add screen boilerplate
     echo '<?xml version="1.0" encoding="UTF-8"?>
@@ -86,7 +107,7 @@ do
     <color red="192" green="192" blue="192" />
   </foreground_color>
   <grid_space>5</grid_space>
-  <height>1500</height>
+  <height>3000</height>
   <macros>
     <include_parent_macros>true</include_parent_macros>
   </macros>
@@ -145,30 +166,41 @@ do
   </widget>' >$FILENAME
 
     HEIGHT=20 
-    WIDTH=60
-    YPOS=50
+    WIDTH=40
+    YPOS=100
     XZERO=0
-    COUNT=$(($N_PVS*$n))  
-    for ((i=0;i<$N_ROWS;i++))
+    COL_COUNT=0
+      
+    for ((i=0;i<$N_PVS;i++))
     do
         MARGIN=1
-        if (( $i % 10 == 0 )); then
-            MARGIN=10
-        fi
-        YPOS=$(( $YPOS + ($HEIGHT+$MARGIN) ))
-        XPOS=XZERO
-        for ((j=0;j<$N_COLS;j++))
-        do
-            if (( $COUNT >= $(($N_PVS*($n+1))) )); then 
-                echo $COUNT
-                break
+        if [[ $i -eq $(($N_PV_10Hz+$N_PV_5Hz)) ]]; then 
+            YPOS=$(( $YPOS + ($HEIGHT+20) ))
+            XPOS=$XZERO
+            COL_COUNT=0
+        elif [[ $i -eq $(($N_PV_10Hz)) ]]; then
+            YPOS=$(( $YPOS + ($HEIGHT+20) ))
+            XPOS=$XZERO
+            COL_COUNT=0
+        elif [[ $i -eq 0 ]]; then
+            XPOS=$XZERO
+        else 
+	        if [[ $COL_COUNT -eq $(($N_COLS)) ]]; then
+                    MARGIN=1
+                    COL_COUNT=0
+            	    YPOS=$(( $YPOS + ($HEIGHT+$MARGIN) ))
+                  XPOS=$XZERO
+                else
+                    if [[ $COL_COUNT -eq $(($N_COLS/2)) ]]; then
+                        MARGIN=20
+                    fi
+	            XPOS=$(( $XPOS + ($WIDTH+$MARGIN) ))
+                fi
             fi
-            MARGIN=1
-            if (( $j % 10 == 0 )); then
-                MARGIN=10            
-            fi
-            XPOS=$(( $XPOS + ($WIDTH+$MARGIN) ))
-            record_name="TEST:REC$COUNT"
+        COL_COUNT=$(( $COL_COUNT + 1 ))
+        echo $COL_COUNT
+        
+        record_name="TEST:REC$i"
             cat <<EOF
   <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
     <actions hook="false" hook_all="false" />
@@ -221,9 +253,138 @@ do
     <y>$YPOS</y>  
   </widget>
 EOF
-            COUNT=$(( $COUNT + 1 ))
-        done
+        
     done >>$FILENAME
-    # Close off file
-    echo '</display>' >>$FILENAME
+
+     YPOS=450
+
+if $SHOW_PLOT; then
+      echo '
+    <widget typeId="org.csstudio.opibuilder.widgets.xyGraph" version="1.0.0">
+      <actions hook="false" hook_all="false" />
+      <alarm_pulsing>false</alarm_pulsing>
+      <axis_0_auto_scale>false</axis_0_auto_scale>
+      <axis_0_auto_scale_threshold>0.0</axis_0_auto_scale_threshold>
+      <axis_0_axis_color>
+        <color red="0" green="0" blue="0" />
+      </axis_0_axis_color>
+      <axis_0_axis_title>Primary X Axis (0)</axis_0_axis_title>
+      <axis_0_dash_grid_line>true</axis_0_dash_grid_line>
+      <axis_0_grid_color>
+        <color red="200" green="200" blue="200" />
+      </axis_0_grid_color>
+      <axis_0_log_scale>false</axis_0_log_scale>
+      <axis_0_maximum>100.0</axis_0_maximum>
+      <axis_0_minimum>0.0</axis_0_minimum>
+      <axis_0_scale_font>
+        <opifont.name fontName="Cantarell" height="11" style="0" pixels="false">Default</opifont.name>
+      </axis_0_scale_font>
+      <axis_0_scale_format></axis_0_scale_format>
+      <axis_0_show_grid>true</axis_0_show_grid>
+      <axis_0_time_format>0</axis_0_time_format>
+      <axis_0_title_font>
+        <opifont.name fontName="Cantarell" height="11" style="1" pixels="false">Default Bold</opifont.name>
+      </axis_0_title_font>
+      <axis_0_visible>true</axis_0_visible>
+      <axis_1_auto_scale>true</axis_1_auto_scale>
+      <axis_1_auto_scale_threshold>0.0</axis_1_auto_scale_threshold>
+      <axis_1_axis_color>
+        <color red="0" green="0" blue="0" />
+      </axis_1_axis_color>
+      <axis_1_axis_title>Primary Y Axis (1)</axis_1_axis_title>
+      <axis_1_dash_grid_line>true</axis_1_dash_grid_line>
+      <axis_1_grid_color>
+        <color red="200" green="200" blue="200" />
+      </axis_1_grid_color>
+      <axis_1_log_scale>false</axis_1_log_scale>
+      <axis_1_maximum>100.0</axis_1_maximum>
+      <axis_1_minimum>0.0</axis_1_minimum>
+      <axis_1_scale_font>
+        <opifont.name fontName="Cantarell" height="11" style="0" pixels="false">Default</opifont.name>
+      </axis_1_scale_font>
+      <axis_1_scale_format></axis_1_scale_format>
+      <axis_1_show_grid>true</axis_1_show_grid>
+      <axis_1_time_format>0</axis_1_time_format>
+      <axis_1_title_font>
+        <opifont.name fontName="Cantarell" height="11" style="1" pixels="false">Default Bold</opifont.name>
+      </axis_1_title_font>
+      <axis_1_visible>true</axis_1_visible>
+      <axis_count>2</axis_count>
+      <backcolor_alarm_sensitive>false</backcolor_alarm_sensitive>
+      <background_color>
+        <color red="240" green="240" blue="240" />
+      </background_color>
+      <border_alarm_sensitive>true</border_alarm_sensitive>
+      <border_color>
+        <color red="0" green="128" blue="255" />
+      </border_color>
+      <border_style>0</border_style>
+      <border_width>1</border_width>
+      <enabled>true</enabled>
+      <forecolor_alarm_sensitive>false</forecolor_alarm_sensitive>
+      <foreground_color>
+        <color red="0" green="0" blue="255" />
+      </foreground_color>
+      <height>300</height>
+      <name>XY Graph</name>
+      <plot_area_background_color>
+        <color red="255" green="255" blue="255" />
+      </plot_area_background_color>
+      <pv_name>TEST:ARR'$repeat'</pv_name>
+      <pv_value />
+      <rules />
+      <scale_options>
+        <width_scalable>true</width_scalable>
+        <height_scalable>true</height_scalable>
+        <keep_wh_ratio>false</keep_wh_ratio>
+      </scale_options>
+      <scripts />
+      <show_legend>true</show_legend>
+      <show_plot_area_border>false</show_plot_area_border>
+      <show_toolbar>true</show_toolbar>
+      <title></title>
+      <title_font>
+        <opifont.name fontName="Cantarell" height="11" style="1" pixels="false">Default Bold</opifont.name>
+      </title_font>
+      <tooltip>$(trace_0_y_pv)
+  $(trace_0_y_pv_value)</tooltip>
+      <trace_0_anti_alias>true</trace_0_anti_alias>
+      <trace_0_buffer_size>2000</trace_0_buffer_size>
+      <trace_0_concatenate_data>false</trace_0_concatenate_data>
+      <trace_0_line_width>1</trace_0_line_width>
+      <trace_0_name>$(trace_0_y_pv)</trace_0_name>
+      <trace_0_plot_mode>0</trace_0_plot_mode>
+      <trace_0_point_size>4</trace_0_point_size>
+      <trace_0_point_style>0</trace_0_point_style>
+      <trace_0_trace_color>
+        <color red="21" green="21" blue="196" />
+      </trace_0_trace_color>
+      <trace_0_trace_type>0</trace_0_trace_type>
+      <trace_0_update_delay>100</trace_0_update_delay>
+      <trace_0_update_mode>0</trace_0_update_mode>
+      <trace_0_visible>true</trace_0_visible>
+      <trace_0_x_axis_index>0</trace_0_x_axis_index>
+      <trace_0_x_pv></trace_0_x_pv>
+      <trace_0_x_pv_value />
+      <trace_0_y_axis_index>1</trace_0_y_axis_index>
+      <trace_0_y_pv>$(pv_name)</trace_0_y_pv>
+      <trace_0_y_pv_value />
+      <trace_count>1</trace_count>
+      <transparent>false</transparent>
+      <trigger_pv></trigger_pv>
+      <trigger_pv_value />
+      <visible>true</visible>
+      <widget_type>XY Graph</widget_type>
+      <width>711</width>
+      <wuid>22a9b511:18a4ba4f815:-7e8a</wuid>
+      <x>185</x>
+      <y>'$YPOS'</y>
+    </widget>
+  </display>' >>$FILENAME
+else
+  echo '</display>' >>$FILENAME
+fi
 done
+
+
+
