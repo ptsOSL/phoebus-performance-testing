@@ -1,6 +1,5 @@
 opi
 bob
-*.db
 *.venv12
 old
 public/*
